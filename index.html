@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>💖 will you be my cutest girlfriend ever? 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffdde1 0%, #f9b5c0 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      position: relative;
+      padding: 12px;
+      touch-action: pan-y; 
+    }
+    .card {
+      background: rgba(255, 245, 247, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 48px 48px 36px 36px;
+      box-shadow: 0 20px 40px rgba(190, 60, 80, 0.25), 0 0 0 2px rgba(255, 220, 230, 0.6) inset;
+      padding: 2rem 1.8rem 2.2rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s ease;
+      border: 1px solid rgba(255, 200, 210, 0.5);
+      position: relative;
+      z-index: 20;
+      margin: 10px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #a1334b;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.2rem;
+      text-shadow: 0 4px 12px rgba(230, 80, 110, 0.15);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .sub-emoji {
+      font-size: 2.4rem;
+      display: block;
+      margin-top: 0.1rem;
+    }
+    .question {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #942c44;
+      background: rgba(255, 220, 230, 0.5);
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 0.6rem 0 1.5rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid #ffb6c9;
+      box-shadow: 0 4px 8px rgba(200, 70, 100, 0.1);
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+      position: relative;
+      min-height: 80px;
+      touch-action: pan-y;
+    }
+    .btn {
+      border: none;
+      padding: 0.9rem 2.2rem;
+      font-size: 1.6rem;
+      font-weight: 700;
+      border-radius: 80px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08), 0 12px 25px rgba(160, 50, 70, 0.2);
+      letter-spacing: 1px;
+      min-width: 110px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      background: white;
+      color: #3d1e2b;
+      touch-action: manipulation;
+    }
+    .btn-yes {
+      background: #ff4d6d;
+      color: white;
+      border-color: #ff1a4a;
+      box-shadow: 0 8px 0 #b3002d, 0 12px 30px rgba(200, 30, 60, 0.4);
+    }
+    .btn-yes:active {
+      transform: scale(0.94);
+      box-shadow: 0 3px 0 #a10028;
+    }
+    .btn-no {
+      background: #f0f0f0;
+      color: #3d1e2b;
+      border-color: #d0b6bc;
+      box-shadow: 0 8px 0 #b3a0a5, 0 12px 25px rgba(120, 70, 80, 0.15);
+      position: relative;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+    .btn-no--hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.5) translateX(80px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .message-box {
+      margin-top: 1.8rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #a13048;
+      background: rgba(255, 240, 245, 0.7);
+      backdrop-filter: blur(6px);
+      padding: 1rem 1.2rem;
+      border-radius: 50px;
+      border: 2px solid #ffb0c0;
+      min-height: 4.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(200, 70, 100, 0.15);
+      transition: 0.25s ease;
+      word-break: break-word;
+    }
+    .message-box span {
+      display: inline-block;
+    }
+    .heart-emoji-big {
+      font-size: 2.4rem;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    /* floating heart balloons — mobile friendly */
+    .balloon-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .heart-balloon {
+      position: absolute;
+      font-size: 2.8rem;
+      filter: drop-shadow(0 8px 12px rgba(200, 50, 70, 0.2));
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+      transform-origin: center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.7) rotate(0deg);
+        opacity: 0.2;
+      }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% {
+        transform: translateY(-12vh) scale(1.1) rotate(12deg);
+        opacity: 0.1;
+      }
+    }
+
+    /* mobile fine-tuning */
+    @media (max-width: 480px) {
+      .card { padding: 1.5rem 1.2rem 1.8rem; border-radius: 36px; }
+      h1 { font-size: 1.7rem; }
+      .sub-emoji { font-size: 2rem; }
+      .question { font-size: 1.3rem; padding: 0.4rem 0.8rem; margin: 0.4rem 0 1.2rem; }
+      .btn { padding: 0.7rem 1.4rem; font-size: 1.3rem; min-width: 90px; }
+      .btn-group { gap: 1.2rem; min-height: 70px; }
+      .message-box { font-size: 1.2rem; padding: 0.8rem 1rem; min-height: 4rem; }
+      .heart-balloon { font-size: 2.2rem; }
+    }
+    @media (max-width: 380px) {
+      h1 { font-size: 1.4rem; }
+      .btn { padding: 0.6rem 1rem; font-size: 1.1rem; min-width: 70px; }
+      .btn-group { gap: 0.8rem; }
+      .message-box { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="balloon-container" id="balloonContainer"></div>
+
+  <div class="card" id="mainCard">
+    <h1>
+      <span class="sub-emoji">🌸</span> 
+      will you be my 
+      <span style="color:#c43a5a;">cutest</span> 
+      girlfriend ever?
+      <span class="sub-emoji">💕</span>
+    </h1>
+    <div class="question">
+      <span>💗 say yes? 💗</span>
+    </div>
+
+    <div class="btn-group" id="buttonGroup">
+      <button class="btn btn-yes" id="yesBtn">Yes 💖</button>
+      <button class="btn btn-no" id="noBtn">No 😢</button>
+    </div>
+
+    <div class="message-box" id="messageBox">
+      <span>✨ click yes or no ✨</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const messageBox = document.getElementById('messageBox');
+      const balloonContainer = document.getElementById('balloonContainer');
+      const buttonGroup = document.getElementById('buttonGroup');
+
+      // ---------- heart balloon factory ----------
+      function createBalloon() {
+        const el = document.createElement('div');
+        el.classList.add('heart-balloon');
+        const hearts = ['❤️', '💖', '💗', '💓', '💕', '♥️', '🩷', '❤️‍🔥'];
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        const size = 2 + Math.random() * 2.8;
+        el.style.fontSize = size + 'rem';
+        el.style.left = Math.random() * 95 + '%';
+        const duration = 12 + Math.random() * 16;
+        el.style.animationDuration = duration + 's';
+        el.style.animationDelay = Math.random() * 8 + 's';
+        el.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+        balloonContainer.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.remove();
+        }, duration * 1000 + 5000);
+      }
+
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => createBalloon(), i * 280);
+      }
+      setInterval(() => {
+        createBalloon();
+        if (Math.random() > 0.6) createBalloon();
+      }, 1800);
+
+      // ---------- NO button evasion (mobile + desktop) ----------
+      function getButtonGroupRect() {
+        return buttonGroup.getBoundingClientRect();
+      }
+
+      function getNoRect() {
+        return noBtn.getBoundingClientRect();
+      }
+
+      function moveNoButton(triggerEvent) {
+        if (noBtn.classList.contains('btn-no--hidden')) return;
+
+        const groupRect = getButtonGroupRect();
+        const noRect = getNoRect();
+
+        const pad = 15;
+        const minX = groupRect.left + pad;
+        const maxX = groupRect.right - noRect.width - pad;
+        const minY = groupRect.top + pad;
+        const maxY = groupRect.bottom - noRect.height - pad;
+
+        // if group is too small, avoid infinite loop
+        if (maxX - minX < 30 || maxY - minY < 30) {
+          // fallback: move slightly
+          noBtn.style.transform = `translate(${Math.random() * 40 - 20}px, ${Math.random() * 30 - 15}px)`;
+          noBtn.style.transition = 'transform 0.2s';
+          return;
+        }
+
+        // get cursor / touch position
+        let mouseX, mouseY;
+        if (triggerEvent && triggerEvent.touches) {
+          // touch event
+          const touch = triggerEvent.touches[0] || triggerEvent.changedTouches[0];
+          mouseX = touch.clientX;
+          mouseY = touch.clientY;
+        } else if (triggerEvent && triggerEvent.clientX !== undefined) {
+          mouseX = triggerEvent.clientX;
+          mouseY = triggerEvent.clientY;
+        } else {
+          // fallback: use center of no button
+          mouseX = noRect.left + noRect.width / 2;
+          mouseY = noRect.top + noRect.height / 2;
+        }
+
+        // clamp mouse to group area for better evasion
+        mouseX = Math.min(Math.max(mouseX, groupRect.left), groupRect.right);
+        mouseY = Math.min(Math.max(mouseY, groupRect.top), groupRect.bottom);
+
+        let newX, newY;
+        let attempts = 0;
+        const maxAttempts = 40;
+        let found = false;
+
+        while (attempts < maxAttempts) {
+          newX = minX + Math.random() * (maxX - minX);
+          newY = minY + Math.random() * (maxY - minY);
+          const dx = newX - mouseX;
+          const dy = newY - mouseY;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist > 110) {
+            found = true;
+            break;
+          }
+          attempts++;
+        }
+        if (!found) {
+          const corners = [
+            [minX, minY], [maxX, minY], [minX, maxY], [maxX, maxY]
+          ];
+          const corner = corners[Math.floor(Math.random() * corners.length)];
+          newX = corner[0];
+          newY = corner[1];
+        }
+
+        // apply translate
+        const dx = newX - noRect.left;
+        const dy = newY - noRect.top;
+        noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+        noBtn.style.transition = 'transform 0.18s cubic-bezier(0.34, 1.2, 0.64, 1)';
+        noBtn.classList.remove('btn-no--hidden');
+      }
+
+      // ----- event listeners for NO button (desktop + mobile) -----
+      noBtn.addEventListener('mouseenter', function(e) {
+        if (this.classList.contains('btn-no--hidden')) return;
+        moveNoButton(e);
+      });
+
+      noBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (this.classList.contains('btn-no--hidden')) return;
+        moveNoButton(e);
+        messageBox.innerHTML = `<span>😏 nice try! but you can't say no 😘</span>`;
+        setTimeout(() => {
+          if (!yesBtn.classList.contains('yes-clicked')) {
+            messageBox.innerHTML = `<span>💗 click yes, cutie 💗</span>`;
+          }
+        }, 1500);
+      });
+
+      // touch events for mobile
+      noBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        if (this.classList.contains('btn-no--hidden')) return;
+        moveNoButton(e);
+        messageBox.innerHTML = `<span>😘 no? try again 💕</span>`;
+        setTimeout(() => {
+          if (!yesBtn.classList.contains('yes-clicked')) {
+            messageBox.innerHTML = `<span>💗 just click yes, love 💗</span>`;
+          }
+        }, 1200);
+      }, { passive: false });
+
+      // also move if no button is touched and dragged? but touchstart is enough
+
+      // ---------- YES button ----------
+      yesBtn.addEventListener('click', function(e) {
+        if (this.classList.contains('yes-clicked')) return;
+        this.classList.add('yes-clicked');
+
+        noBtn.classList.add('btn-no--hidden');
+        noBtn.style.transform = 'scale(0.5) translateX(80px)';
+        noBtn.style.pointerEvents = 'none';
+
+        messageBox.innerHTML = `
+          <span style="font-size:2rem;">💖💖💖</span>
+          <span style="font-weight:700; color:#a12a4a;">I know you would say yes!</span>
+          <span style="font-size:1.6rem;">😍</span>
+          <span style="display:block; width:100%; margin-top:0.3rem; font-size:1.3rem; background: #ffdae3; padding:0.4rem 0.8rem; border-radius:60px;">
+            now I'm the most lucky man in the world ❤️
+          </span>
+          <span style="font-size:2.6rem; animation: pulse 1s infinite;">❤️</span>
+        `;
+
+        document.querySelector('.card').style.borderColor = '#ff3b6f';
+        document.querySelector('.card').style.boxShadow = '0 0 0 4px #ffaabc, 0 20px 40px rgba(200,40,70,0.3)';
+        document.body.style.background = 'linear-gradient(145deg, #ffd0d8 0%, #fcaec0 100%)';
+
+        for (let i = 0; i < 24; i++) {
+          setTimeout(() => createBalloon(), i * 100);
+        }
+      });
+
+      // initial playful shift for no button
+      setTimeout(() => {
+        if (!noBtn.classList.contains('btn-no--hidden')) {
+          const dx = (Math.random() - 0.5) * 40;
+          const dy = (Math.random() - 0.5) * 30;
+          noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+          noBtn.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1)';
+        }
+      }, 400);
+
+      // additional: if the no button is tapped again after being hidden? ignore
+      // also make sure message resets if they somehow click no after yes? no.
+
+      // handle resize: reset no button position if it goes out of bounds? we keep it simple
+      window.addEventListener('resize', function() {
+        if (!noBtn.classList.contains('btn-no--hidden')) {
+          const rect = noBtn.getBoundingClientRect();
+          const groupRect = buttonGroup.getBoundingClientRect();
+          // if out of bounds, reset to center
+          if (rect.left < groupRect.left - 20 || rect.right > groupRect.right + 20 ||
+              rect.top < groupRect.top - 20 || rect.bottom > groupRect.bottom + 20) {
+            noBtn.style.transform = 'translate(0px, 0px)';
+            noBtn.style.transition = 'transform 0.3s';
+          }
+        }
+      });
+
+      // if user clicks yes, we also want to prevent no from showing again
+      // all set.
+
+    })();
+  </script>
+</body>
+</html>
